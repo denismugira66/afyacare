@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#1B5E20" />
+  <title data-i18n="pageTitleReminders">AfyaCare — Reminders</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+
+  <header class="page-header">
+    <div class="header-top">
+      <div>
+        <h1><i class="fas fa-pills" style="margin-right:8px;"></i><span data-i18n="remindersTitle">Reminders</span></h1>
+        <p data-i18n="remindersSubtitle">Medication &amp; clinic appointments</p>
+      </div>
+      <span class="header-badge"><i class="fas fa-wifi" style="margin-right:6px;"></i><span data-i18n="offline">Offline</span></span>
+    </div>
+  </header>
+
+
+  <main class="main-content">
+
+    <div class="card fade-in">
+      <div class="card-title"><i class="fas fa-plus" style="margin-right:8px;"></i><span data-i18n="addNewReminder">Add New Reminder</span></div>
+
+      <form id="reminder-form" class="reminder-form">
+
+       
+        <div class="form-group">
+          <label class="form-label" for="reminder-type" data-i18n="typeLabel">Type</label>
+          <select id="reminder-type" class="form-select">
+            <option value="medication" data-i18n="medication">Medication</option>
+            <option value="clinic" data-i18n="clinic">Clinic Visit</option>
+            <option value="other" data-i18n="other">Other</option>
+          </select>
+        </div>
+
+        
+        <div class="form-group">
+          <label class="form-label" for="reminder-name" data-i18n="reminderName">Reminder Name</label>
+          <input
+            type="text"
+            id="reminder-name"
+            class="form-input"
+            placeholder="e.g. Iron tablets, Antenatal visit"
+            data-i18n-placeholder="reminderName"
+            maxlength="80"
+          />
+        </div>
+
+        
+        <div class="flex-row">
+          <div class="form-group" style="flex:1;">
+            <label class="form-label" for="reminder-date" data-i18n="date">Date</label>
+            <input type="date" id="reminder-date" class="form-input" />
+          </div>
+          <div class="form-group" style="flex:1;">
+            <label class="form-label" for="reminder-time" data-i18n="time">Time</label>
+            <input type="time" id="reminder-time" class="form-input" />
+          </div>
+        </div>
+
+        
+        <div class="form-group">
+          <label class="form-label" for="reminder-note" data-i18n="noteOptional">Note (optional)</label>
+          <input
+            type="text"
+            id="reminder-note"
+            class="form-input"
+            placeholder="e.g. Take with food"
+            data-i18n-placeholder="noteOptional"
+            maxlength="100"
+          />
+        </div>
+
+        <button type="submit" class="btn btn-primary">
+          <i class="fas fa-bell" style="margin-right:8px;"></i><span data-i18n="saveReminder">Save Reminder</span>
+        </button>
+      </form>
+    </div>
+
+
+    <div class="tip-card fade-in fade-in-delay-1" style="margin-bottom: 14px;">
+      <span class="tip-icon"><i class="fas fa-lightbulb"></i></span>
+      <span data-i18n="takeFolic" style="font-size:0.85rem;">Take folic acid daily in first trimester. Take iron tablets as prescribed. Never skip clinic visits.</span>
+    </div>
+
+
+    <p class="section-title fade-in fade-in-delay-2" data-i18n="yourReminders">Your Reminders</p>
+    <div id="reminder-list" class="reminder-list fade-in fade-in-delay-2">
+      
+    </div>
+
+
+    <div class="card fade-in fade-in-delay-3" style="margin-top: 14px;">
+      <div class="card-title"><i class="fas fa-zap" style="margin-right:8px;"></i><span data-i18n="quickAddCommon">Quick Add Common Reminders</span></div>
+      <div style="display:flex; flex-direction:column; gap:8px;">
+        <button class="btn btn-outline" style="width:100%; font-size:0.88rem; padding:10px;"
+          onclick="quickAdd('Iron tablets (twice daily)', 'medication', 'Take with orange juice')">
+          <i class="fas fa-pills" style="margin-right:6px;"></i><span data-i18n="ironTablets">Iron Tablets</span>
+        </button>
+        <button class="btn btn-outline" style="width:100%; font-size:0.88rem; padding:10px;"
+          onclick="quickAdd('Folic acid tablet', 'medication', 'Take before eating')">
+          <i class="fas fa-pills" style="margin-right:6px;"></i><span data-i18n="folicAcid">Folic Acid</span>
+        </button>
+        <button class="btn btn-outline" style="width:100%; font-size:0.88rem; padding:10px;"
+          onclick="quickAdd('Antenatal clinic visit', 'clinic', 'Bring your ANC card')">
+          <i class="fas fa-hospital" style="margin-right:6px;"></i><span data-i18n="clinicVisit">Clinic Visit</span>
+        </button>
+      </div>
+    </div>
+
+  </main>
+
+
+  <nav class="bottom-nav">
+    <a href="index.html"    class="nav-item"><span class="nav-icon"><i class="fas fa-house"></i></span><span class="nav-label" data-i18n="home">Home</span></a>
+    <a href="tracker.html"  class="nav-item"><span class="nav-icon"><i class="fas fa-person-pregnancy"></i></span><span class="nav-label" data-i18n="tracker">Tracker</span></a>
+    <a href="symptoms.html" class="nav-item"><span class="nav-icon"><i class="fas fa-stethoscope"></i></span><span class="nav-label" data-i18n="symptoms">Symptoms</span></a>
+    <a href="reminders.html"class="nav-item active"><span class="nav-icon"><i class="fas fa-pills"></i></span><span class="nav-label" data-i18n="reminders">Reminders</span></a>
+    <a href="profile.html"  class="nav-item"><span class="nav-icon"><i class="fas fa-user"></i></span><span class="nav-label" data-i18n="profile">Profile</span></a>
+  </nav>
+
+  <script src="app.js"></script>
+  <script>
+    
+    function quickAdd(name, type, note) {
+      document.getElementById('reminder-name').value = name;
+      document.getElementById('reminder-type').value = type;
+      document.getElementById('reminder-note').value = note;
+      document.getElementById('reminder-name').scrollIntoView({ behavior: 'smooth' });
+    }
+  </script>
+</body>
+</html>

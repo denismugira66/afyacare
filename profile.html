@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#1B5E20" />
+  <title data-i18n="pageTitleProfile">AfyaCare — My Profile</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+
+  <header class="page-header">
+    <div class="header-top">
+      <div>
+        <h1><i class="fas fa-user" style="margin-right:8px;"></i><span data-i18n="profileTitle">My Profile</span></h1>
+        <p data-i18n="profileSubtitle">Your personal health information</p>
+      </div>
+    </div>
+  </header>
+
+
+  <main class="main-content">
+
+    <div class="card fade-in">
+      <div class="avatar-row">
+        <div class="avatar">
+          <span id="prof-avatar-initial"><i class="fas fa-user"></i></span>
+        </div>
+        <div class="avatar-info">
+          <h2 id="prof-display-name" data-i18n="profileTitle">Your Profile</h2>
+          <p id="prof-display-week" data-i18n="profileUnknown">Set your LMP to track pregnancy</p>
+        </div>
+      </div>
+    </div>
+
+
+    <div class="card fade-in fade-in-delay-1">
+      <div class="card-title" data-i18n="personalInformation">Personal Information</div>
+
+      <form id="profile-form" style="display:flex; flex-direction:column; gap:14px;">
+
+        <div class="form-group">
+          <label class="form-label" for="prof-name" data-i18n="yourName">Your Name</label>
+          <input
+            type="text"
+            id="prof-name"
+            class="form-input"
+            placeholder="e.g. Grace Wanjiku"
+            data-i18n-placeholder="yourName"
+            maxlength="60"
+          />
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="prof-phone" data-i18n="phoneNumber">Phone Number</label>
+          <input
+            type="tel"
+            id="prof-phone"
+            class="form-input"
+            placeholder="e.g. 0712 345 678"
+            data-i18n-placeholder="phoneNumber"
+            maxlength="10"
+          />
+        </div>
+
+        <hr class="divider" />
+
+        <div class="form-group">
+          <label class="form-label" for="prof-lmp" data-i18n="lastMenstrualPeriod">Last Menstrual Period (LMP)</label>
+          <p class="small-text mb-8 long-text" data-i18n="lmpHelp">First day of your last period. Used to calculate pregnancy week.</p>
+          <span class="simple-text" data-i18n="lmpHelp"></span>
+          <input
+            type="date"
+            id="prof-lmp"
+            class="form-input"
+          />
+        </div>
+
+        <button type="submit" class="btn btn-primary">
+          <i class="fas fa-save" style="margin-right:8px;"></i><span data-i18n="saveProfile">Save Profile</span>
+        </button>
+
+      </form>
+    </div>
+
+    <div class="card fade-in fade-in-delay-2">
+      <div class="card-title"><i class="fas fa-circle-info" style="margin-right:8px;"></i><span data-i18n="aboutAfyaCare">About AfyaCare</span></div>
+      <ul style="list-style:none; display:flex; flex-direction:column; gap:10px;">
+        <li style="display:flex; gap:10px; font-size:0.88rem;">
+          <span><i class="fas fa-wifi" style="font-size:1.1rem;"></i></span>
+          <span><strong data-i18n="offlineFirst">Offline-first:</strong> <span data-i18n="offlineFirstDesc">Works without internet. All data stored on your device.</span></span>
+        </li>
+        <li style="display:flex; gap:10px; font-size:0.88rem;">
+          <span><i class="fas fa-lock" style="font-size:1.1rem;"></i></span>
+          <span><strong data-i18n="private">Private:</strong> <span data-i18n="privateDesc">Your data never leaves this device.</span></span>
+        </li>
+        <li style="display:flex; gap:10px; font-size:0.88rem;">
+          <span><i class="fas fa-volume-high" style="font-size:1.1rem;"></i></span>
+          <span><strong data-i18n="voiceSupport">Voice support:</strong> <span data-i18n="voiceSupportDesc">Tap any audio button for audio instructions.</span></span>
+        </li>
+        <li style="display:flex; gap:10px; font-size:0.88rem;">
+          <span><i class="fas fa-star" style="font-size:1.1rem;"></i></span>
+          <span><strong data-i18n="free">Free:</strong> <span data-i18n="freeDesc">AfyaCare is free for all mothers.</span></span>
+        </li>
+      </ul>
+    </div>
+
+    <div class="card card-highlight fade-in fade-in-delay-3">
+      <div class="card-title"><i class="fas fa-triangle-exclamation" style="margin-right:8px;"></i><span data-i18n="emergencyContacts">Emergency Contacts</span></div>
+      <div style="display:flex; flex-direction:column; gap:8px;">
+        <a href="tel:0700000000" class="btn btn-emergency" style="text-decoration:none; font-size:0.9rem; padding:14px;">
+          <i class="fas fa-phone" style="margin-right:8px;"></i><span data-i18n="emergencyLine">Emergency Line: 07 00 000 000</span>
+        </a>
+        <a href="tel:999" class="btn btn-orange" style="text-decoration:none; font-size:0.9rem; padding:14px;">
+          <i class="fas fa-hospital" style="margin-right:8px;"></i><span data-i18n="nearestHospital">Nearest Hospital: 999</span>
+        </a>
+      </div>
+      <p class="small-text mt-8" data-i18n="offlineNote">Save these numbers in your phone for quick access.</p>
+
+    <div class="card fade-in fade-in-delay-4" style="margin-top: 14px;">
+      <div class="card-title"><i class="fas fa-gear" style="margin-right:8px;"></i><span data-i18n="dataManagement">Data Management</span></div>
+      <p class="small-text mb-8" data-i18n="dataStored">All AfyaCare data is stored locally on this device only.</p>
+      <button id="clear-data" class="btn btn-outline" style="border-color: var(--red-urgent); color: var(--red-urgent); font-size:0.88rem; padding:11px;">
+        <i class="fas fa-trash" style="margin-right:8px;"></i><span data-i18n="clearAllData">Clear All My Data</span>
+    </div>
+
+  </main>
+
+
+  <nav class="bottom-nav">
+    <a href="index.html"    class="nav-item"><span class="nav-icon"><i class="fas fa-house"></i></span><span class="nav-label" data-i18n="home">Home</span></a>
+    <a href="tracker.html"  class="nav-item"><span class="nav-icon"><i class="fas fa-person-pregnancy"></i></span><span class="nav-label" data-i18n="tracker">Tracker</span></a>
+    <a href="symptoms.html" class="nav-item"><span class="nav-icon"><i class="fas fa-stethoscope"></i></span><span class="nav-label" data-i18n="symptoms">Symptoms</span></a>
+    <a href="reminders.html"class="nav-item"><span class="nav-icon"><i class="fas fa-pills"></i></span><span class="nav-label" data-i18n="reminders">Reminders</span></a>
+    <a href="profile.html"  class="nav-item active"><span class="nav-icon"><i class="fas fa-user"></i></span><span class="nav-label" data-i18n="profile">Profile</span></a>
+  </nav>
+
+  <script src="app.js"></script>
+  <script>
+    
+    document.getElementById('prof-lmp').max = new Date().toISOString().split('T')[0];
+  </script>
+</body>
+</html>

@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="description" content="AfyaCare — Offline-first maternal care assistant" />
+  <meta name="theme-color" content="#1B5E20" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <title data-i18n="pageTitleHome">AfyaCare — Home</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+
+  <header class="page-header">
+    <div class="header-top">
+      <div>
+        <h1 id="greeting-name">Hello, Mama</h1>
+        <p id="due-date">Your pregnancy information</p>
+      </div>
+      <span class="header-badge"><i class="fas fa-leaf" style="margin-right:6px;"></i>AfyaCare</span>
+    </div>
+  </header>
+
+
+  <main class="main-content">
+
+
+    <div class="card fade-in" id="week-display" style="--pct:0">
+      <div class="card-title" data-i18n="yourPregnancy">Your Pregnancy</div>
+      <div class="week-ring-wrap">
+        <div class="week-ring" id="week-ring">
+          <div class="week-ring-inner">
+            <span class="wk-num">—</span>
+            <span class="wk-label" data-i18n="weekLabel">Week</span>
+          </div>
+        </div>
+        <div class="week-info" id="week-info">
+          <h3 id="trimester-label" data-i18n="setProfile">Set up your profile</h3>
+          <p class="long-text" data-i18n="setProfileDetails">Add your last period date in Profile to track your pregnancy week automatically.</p>
+          <span class="simple-text" data-i18n="setProfileDetails"></span>
+        </div>
+      </div>
+    </div>
+
+
+    <p class="section-title fade-in fade-in-delay-1" data-i18n="quickActions">Quick Actions</p>
+    <div class="quick-grid fade-in fade-in-delay-1">
+      <a href="tracker.html" class="quick-btn">
+        <span class="icon"><i class="fas fa-person-pregnancy"></i></span>
+        <span data-i18n="trackPregnancy">Track Pregnancy</span>
+      </a>
+      <a href="symptoms.html" class="quick-btn">
+        <span class="icon"><i class="fas fa-stethoscope"></i></span>
+        <span data-i18n="checkSymptoms">Check Symptoms</span>
+      </a>
+      <a href="reminders.html" class="quick-btn" style="position:relative;">
+        <span class="icon"><i class="fas fa-pills"></i></span>
+        <span data-i18n="reminders">Reminders</span>
+        <span id="reminder-badge" style="display:none; position:absolute; top:10px; right:10px;
+          background:#C62828; color:white; border-radius:50%; width:20px; height:20px;
+          font-size:0.7rem; font-weight:900; display:none; align-items:center; justify-content:center;"></span>
+      </a>
+      <a href="profile.html" class="quick-btn">
+        <span class="icon"><i class="fas fa-user"></i></span>
+        <span data-i18n="myProfile">My Profile</span>
+      </a>
+    </div>
+
+
+    <div class="fade-in fade-in-delay-2">
+      <p class="section-title" data-i18n="emergency">Emergency</p>
+      <button id="emergency-btn" class="btn btn-emergency">
+        <i class="fas fa-triangle-exclamation" style="margin-right:8px;"></i><span data-i18n="emergencyAction">I Feel Something Is Wrong</span>
+      </button>
+    </div>
+
+
+    <div class="fade-in fade-in-delay-2" style="margin-top: 16px;">
+      <p class="section-title" data-i18n="healthWorker">Health Worker</p>
+      <a href="dashboard.html" class="btn btn-primary" style="display: flex; align-items: center; justify-content: center; gap: 8px; padding: 14px 22px; text-decoration: none; color: white;">
+        <i class="fas fa-hospital-user"></i><span data-i18n="switchToNurseMode">Switch to Nurse Mode</span>
+      </a>
+    </div>
+
+
+    <div class="fade-in fade-in-delay-3">
+      <p class="section-title mt-16" data-i18n="dailyTip">Daily Tip</p>
+      <div class="tip-card">
+        <span class="tip-icon"><i class="fas fa-lightbulb"></i></span>
+        <span data-i18n="takeFolic">Drink at least 8 glasses of water daily. Stay in the shade during hot hours. Report any unusual symptoms to your health worker promptly.</span>
+      </div>
+    </div>
+
+
+    <div class="card fade-in fade-in-delay-4" style="margin-top: 14px;">
+      <div class="card-title" data-i18n="audioSupport">Audio Support</div>
+      <p class="long-text" style="font-size:0.88rem; color:var(--text-mid); margin-bottom:10px;" data-i18n="audioSupportDesc">AfyaCare can read instructions aloud for you. Tap any <i class="fas fa-volume-high" style="font-size:0.9rem;"></i> button on symptom or tracker pages.</p>
+      <button class="btn-voice" data-i18n-voice="hearWelcome" onclick="Voice.speak(Localization.translate('welcomeAudio'), this)">
+        <i class="fas fa-volume-high" style="margin-right:6px;"></i>
+      </button>
+    </div>
+
+  </main>
+
+
+  <nav class="bottom-nav">
+    <a href="index.html"    class="nav-item active"><span class="nav-icon"><i class="fas fa-house"></i></span><span class="nav-label" data-i18n="home">Home</span></a>
+    <a href="tracker.html"  class="nav-item"><span class="nav-icon"><i class="fas fa-person-pregnancy"></i></span><span class="nav-label" data-i18n="tracker">Tracker</span></a>
+    <a href="symptoms.html" class="nav-item"><span class="nav-icon"><i class="fas fa-stethoscope"></i></span><span class="nav-label" data-i18n="symptoms">Symptoms</span></a>
+    <a href="reminders.html"class="nav-item"><span class="nav-icon"><i class="fas fa-pills"></i></span><span class="nav-label" data-i18n="reminders">Reminders</span></a>
+    <a href="profile.html"  class="nav-item"><span class="nav-icon"><i class="fas fa-user"></i></span><span class="nav-label" data-i18n="profile">Profile</span></a>
+  </nav>
+
+  <script src="app.js"></script>
+</body>
+</html>
